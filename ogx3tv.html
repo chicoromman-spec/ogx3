@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OGX3 TV — DJ Roster, Rotation &amp; Staged Door</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;600;700&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--gold:#D4AF37;--ink:#050508;--line:rgba(212,175,55,.22);--panel:#0A0A10}
+body{background:var(--ink);color:#fff;font-family:'Inter',sans-serif}
+a{color:var(--gold);text-decoration:none}
+nav{padding:24px 18px 0;text-align:center}
+nav a{margin:0 10px;font-family:'Orbitron';font-size:11px;letter-spacing:2px;opacity:.8}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+.hero{padding:52px 22px 38px;max-width:1080px;margin:0 auto;border-bottom:1px solid rgba(255,255,255,.06)}
+.eyebrow{font-family:'Orbitron';font-size:10px;letter-spacing:4.5px;color:var(--gold);opacity:.8}
+h1{font-family:'Orbitron';font-weight:900;font-size:clamp(28px,5.5vw,52px);line-height:1.02;margin-top:16px}
+h1 em{font-style:normal;color:var(--gold)}
+.dek{margin-top:20px;font-size:15.5px;line-height:1.8;color:rgba(255,255,255,.66);max-width:700px}
+.badge{display:inline-block;margin-top:20px;font-family:'Orbitron';font-size:9px;letter-spacing:2px;padding:7px 13px;border-radius:20px;border:1px solid rgba(232,139,139,.35);color:#E88B8B;background:rgba(232,139,139,.07)}
+section{padding:52px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.sec-h{display:flex;align-items:baseline;gap:14px;margin-bottom:24px}
+.sec-n{font-family:'Orbitron';font-size:10px;letter-spacing:3px;color:var(--gold);opacity:.7}
+h2{font-family:'Orbitron';font-size:clamp(17px,2.8vw,25px);letter-spacing:1px}
+.lede{font-size:15px;line-height:1.8;color:rgba(255,255,255,.62);max-width:740px;margin-bottom:22px}
+
+.roster{display:grid;gap:10px}
+.dj{display:grid;grid-template-columns:132px 1fr;gap:18px;background:var(--panel);border:1px solid rgba(255,255,255,.07);border-radius:13px;padding:18px 20px}
+@media(max-width:700px){.dj{grid-template-columns:1fr;gap:8px}}
+.dj .slot{font-family:'Orbitron';font-size:11px;letter-spacing:1.5px;color:var(--gold)}
+.dj .slot span{display:block;font-family:'Inter';font-size:10.5px;letter-spacing:.5px;color:rgba(255,255,255,.4);margin-top:4px}
+.dj h3{font-family:'Orbitron';font-size:14px;letter-spacing:.5px;margin-bottom:5px}
+.dj .market{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.42);margin-bottom:8px;font-family:'Orbitron'}
+.dj p{font-size:12.9px;line-height:1.7;color:rgba(255,255,255,.68)}
+.dj p b{color:#fff;font-weight:600}
+
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-family:'Orbitron';font-size:9px;letter-spacing:2px;color:rgba(255,255,255,.45);padding:10px 8px;border-bottom:1px solid rgba(255,255,255,.12)}
+td{padding:11px 8px;border-bottom:1px solid rgba(255,255,255,.05);color:rgba(255,255,255,.74)}
+td.k{font-family:'Orbitron';font-size:11px;letter-spacing:.5px;color:#fff}
+td.g{color:var(--gold);font-family:'Orbitron';font-size:12px}
+
+.stages{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:900px){.stages{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.stages{grid-template-columns:1fr}}
+.stage{background:var(--panel);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:20px;position:relative}
+.stage::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),transparent)}
+.stage .n{font-family:'Orbitron';font-size:9px;letter-spacing:2px;color:var(--gold)}
+.stage h4{font-family:'Orbitron';font-size:12.5px;margin:9px 0 8px;letter-spacing:.5px}
+.stage p{font-size:12.4px;line-height:1.7;color:rgba(255,255,255,.65)}
+.stage .trig{margin-top:10px;font-size:11.5px;color:rgba(255,255,255,.45);font-family:'Orbitron';letter-spacing:.5px}
+
+.privacy{background:rgba(212,175,55,.06);border:1px solid var(--line);border-radius:14px;padding:22px;margin-top:22px}
+.privacy h4{font-family:'Orbitron';font-size:11px;letter-spacing:2px;color:var(--gold);margin-bottom:10px}
+.privacy p{font-size:13px;line-height:1.75;color:rgba(255,255,255,.72)}
+.need{display:grid;gap:10px;margin-top:6px}
+.need div{font-size:13px;line-height:1.7;color:rgba(255,255,255,.7);padding-left:18px;position:relative}
+.need div::before{content:"→";position:absolute;left:0;color:var(--gold)}
+footer{padding:38px 22px 70px;text-align:center}
+footer .f{font-family:'Orbitron';font-size:10px;letter-spacing:3px;color:rgba(255,255,255,.3)}
+footer .links{margin-top:14px;font-size:12.5px;line-height:2}
+</style>
+</head>
+<body>
+<nav><a href="index.html">HOME</a><a href="master.html">MASTER</a><a href="command.html">COMMAND</a><a href="campaign.html">CAMPAIGN</a><a href="ogx3tv.html">OGX3 TV</a><a href="ubg.html">U.B.G</a><a href="enochtu.html">ENOCHTU</a><a href="epk.html">PRESS KIT</a></nav>
+
+<div class="hero">
+<div class="eyebrow">OGX3 TV — PROGRAMMING &amp; ROTATION</div>
+<h1>TEN DJs.<br><em>TWENTY-FOUR HOURS.</em></h1>
+<div class="dek">One host per market, one voice per hour, every show pulling a different crowd into the same catalog. This is the programming grid: who plays, when they play, what they play, and how each one is judged.</div>
+<div class="badge">STATUS: GRID LOCKED — HOST NAMES AND BLOG PAGE NOT YET BUILT</div>
+</div>
+
+<section>
+<div class="wrap">
+<div class="sec-h"><span class="sec-n">01</span><h2>THE TEN SLOTS</h2></div>
+<p class="lede">Each DJ is a market host, not a playlist. They are modelled on the formats that already work live every day: the hype host, the calm selector, the crate-digger, the bilingual bridge, the anime specialist, the testimony host. Archetypes, never impersonations of real people.</p>
+<div class="roster">
+<div class="dj"><div class="slot">00:00–03:00<span>3 HOURS</span></div><div><h3>NIGHTWATCH</h3><div class="market">US East · late night · English</div><p><b>Archetype: the calm selector.</b> Low talk, long blends, anime OST beds between records. The shift for people working, driving, or unable to sleep. This is where the catalog's slow records finally get played.</p></div></div>
+<div class="dj"><div class="slot">03:00–05:00<span>2 HOURS</span></div><div><h3>TOKYO WINDOW</h3><div class="market">Japan · JST afternoon · Japanese</div><p><b>Archetype: the anime specialist.</b> Native Japanese host, anime-OST literacy, references Enochtu chapter to chapter. Japan is the highest-value anime market on earth and the reason the JP captions exist.</p></div></div>
+<div class="dj"><div class="slot">05:00–07:00<span>2 HOURS</span></div><div><h3>FIRST LIGHT</h3><div class="market">UK + Europe · morning · English</div><p><b>Archetype: the crate-digger.</b> Storytelling host. Explains where a record came from, plays the deep cut instead of the single. The UK responds to knowledge, not hype.</p></div></div>
+<div class="dj"><div class="slot">07:00–09:00<span>2 HOURS</span></div><div><h3>MORNING DRIVE</h3><div class="market">US East · commute · English</div><p><b>Archetype: the hype host.</b> Fast, interactive, reads the chat live, takes call-ins. Clean edits only, because this is the school-run and work-commute window.</p></div></div>
+<div class="dj"><div class="slot">09:00–11:00<span>2 HOURS</span></div><div><h3>THE BRIDGE</h3><div class="market">Brazil · BRT afternoon · Portuguese</div><p><b>Archetype: the bilingual bridge.</b> Moves between PT and EN inside one sentence. Brazil is the second-largest audience pocket in the plan, and Brazilian rap radio runs on personality hosts, not playlists.</p></div></div>
+<div class="dj"><div class="slot">11:00–13:00<span>2 HOURS</span></div><div><h3>MIDDAY HEAT</h3><div class="market">US South · Atlanta corridor · English</div><p><b>Archetype: the testimony host.</b> Trap tempo, faith framing, a two-minute story segment every hour. This is the show that makes "testimony over trap" mean something instead of being a slogan.</p></div></div>
+<div class="dj"><div class="slot">13:00–15:00<span>2 HOURS</span></div><div><h3>SIESTA SELECTA</h3><div class="market">Mexico + LatAm · Spanish</div><p><b>Archetype: the warm selector.</b> Spanish-language host, slower tempo early, building into the afternoon. Feeds the Rap Cristiano and Trap Cristiano curator lane.</p></div></div>
+<div class="dj"><div class="slot">15:00–17:00<span>2 HOURS</span></div><div><h3>LAGOS HOUR</h3><div class="market">Nigeria + West Africa · evening · English</div><p><b>Archetype: the rhythm host.</b> Afrobeats-adjacent feel, gospel rap front and centre. Africa is where the catalog has the least competition and the most untapped attention.</p></div></div>
+<div class="dj"><div class="slot">17:00–19:00<span>2 HOURS</span></div><div><h3>AFTER SCHOOL</h3><div class="market">US West · afternoon · English</div><p><b>Archetype: the anime-generation host.</b> Built for the audience that lives on TikTok and Crunchyroll. Fast cuts, chapter drops, one clip per hour cut for vertical video.</p></div></div>
+<div class="dj"><div class="slot">19:00–00:00<span>5 HOURS</span></div><div><h3>PRIME TIME</h3><div class="market">Global flagship · English</div><p><b>Archetype: the anchor.</b> The biggest block of the day and the only one that runs long. Interviews, guest mixes, the week's new chapter, and every release moment lands here because this is when the most people are awake.</p></div></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<div class="sec-h"><span class="sec-n">02</span><h2>HOURLY ROTATION RULES</h2></div>
+<p class="lede">The maths that keeps a 24-hour channel from repeating itself into background noise.</p>
+<table>
+<tr><th>Rule</th><th>Setting</th><th>Why</th></tr>
+<tr><td class="k">Tracks per hour</td><td class="g">13</td><td>Roughly four and a half minutes each including host talk</td></tr>
+<tr><td class="k">Chico OGX3 per hour</td><td class="g">4</td><td>Core artist, but never more than a third of any hour</td></tr>
+<tr><td class="k">Tino B per hour</td><td class="g">3</td><td>25 to 26 records means he can carry three an hour without repeating</td></tr>
+<tr><td class="k">Techie per hour</td><td class="g">2</td><td>Channel-based until verified titles arrive, so the host names the channel, never a guess</td></tr>
+<tr><td class="k">Beats and instrumentals</td><td class="g">2</td><td>From the 657-beat library, used as beds and transitions</td></tr>
+<tr><td class="k">Discovery slot</td><td class="g">2</td><td>Reserved for artists who submit through the channel, so DJs become a door for others</td></tr>
+<tr><td class="k">No-repeat window</td><td class="g">6 hours</td><td>53 songs at 4 per hour fills a 24-hour day without a single repeat inside a shift</td></tr>
+<tr><td class="k">Clean edits</td><td class="g">07:00–22:00</td><td>Daytime is clean only. Explicit after 22:00 and flagged on the show card</td></tr>
+</table>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<div class="sec-h"><span class="sec-n">03</span><h2>THE CATALOG BEHIND IT</h2></div>
+<div class="stages">
+<div class="stage"><div class="n">CHICO OGX3</div><h4>53 RECORDS</h4><p>33-track double album plus the wider catalog. At four spins an hour across 24 hours, the whole body gets aired inside a single day without a repeat.</p><div class="trig">SOURCE: VERIFIED</div></div>
+<div class="stage"><div class="n">TINO B</div><h4>25–26 RECORDS</h4><p>Three per hour keeps him present all day on rotation without burning through his catalog by noon.</p><div class="trig">SOURCE: OWNER STATED</div></div>
+<div class="stage"><div class="n">TECHIE</div><h4>CHANNEL ONLY</h4><p>Her lane runs by channel until verified song titles exist. No invented track names, no guessed runtimes.</p><div class="trig">BLOCKED: TITLE LIST</div></div>
+<div class="stage"><div class="n">BEATS</div><h4>657 BEATS</h4><p>The instrumental library doubles as beds, transitions and the discovery hour's backing.</p><div class="trig">SOURCE: OWNER STATED</div></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<div class="sec-h"><span class="sec-n">04</span><h2>HOW A DJ IS JUDGED</h2></div>
+<p class="lede">Four measures per host, all internal. A DJ who cannot move a market does not keep the slot.</p>
+<table>
+<tr><th>Measure</th><th>What it tells you</th></tr>
+<tr><td class="k">Replays per show</td><td>Did anyone come back to that specific block, not just the station</td></tr>
+<tr><td class="k">Market growth</td><td>Does the city or country behind that host move while they are on air</td></tr>
+<tr><td class="k">Signup source</td><td>Which DJ pulled the listener in, tracked by invite link per host</td></tr>
+<tr><td class="k">Chat and reply volume</td><td>Is the host actually talking with the audience or broadcasting at them</td></tr>
+</table>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<div class="sec-h"><span class="sec-n">05</span><h2>THE STAGED DOOR</h2></div>
+<p class="lede">Crunchyroll's model, run on our terms: open first, close later, and never announce the threshold. Four stages, each unlocked by traffic we measure privately.</p>
+<div class="stages">
+<div class="stage"><div class="n">STAGE 0 · NOW</div><h4>OPEN DOOR</h4><p>Free access, ad-supported when ads arrive, self-signups. Every DJ's job is to pull a crowd through an open door. No gate, no waitlist, no friction.</p><div class="trig">RUNNING</div></div>
+<div class="stage"><div class="n">STAGE 1</div><h4>LICENSE OUT</h4><p>Originals start going out to other platforms and channels on non-exclusive terms. We stay free while earning from what we already own.</p><div class="trig">TRIGGER: SUSTAINED WEEKLY LISTENERS</div></div>
+<div class="stage"><div class="n">STAGE 2</div><h4>INVITATION ONLY</h4><p>New access becomes invite-based. Scarcity arrives only after demand is proven, never before. Existing audience keeps access permanently.</p><div class="trig">TRIGGER: NEXT TRAFFIC MARK</div></div>
+<div class="stage"><div class="n">STAGE 3</div><h4>CO-PRODUCER</h4><p>We stop asking for a slot and start buying into productions as a co-producer, with the audience as the leverage that gets us to the table.</p><div class="trig">TRIGGER: CAPITAL FROM STAGES 1–2</div></div>
+</div>
+<div class="privacy">
+<h4>PRIVACY LOCK — OUR NUMBERS ARE NEVER PUBLISHED</h4>
+<p>No listener counts, no hours streamed, no percentages, no growth figures. Not on the site, not in a pitch, not in a press release. The big networks don't publish theirs, so ours stay internal too. This is now a standing rule in the doctrine: internal dashboards only, and any number shared outside requires a direct decision from you.</p>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<div class="sec-h"><span class="sec-n">06</span><h2>WHAT THIS GRID STILL NEEDS</h2></div>
+<div class="need">
+<div>Techie's verified song titles and runtimes, so her lane stops being channel-only.</div>
+<div>Tino B's track list confirmed against the 25 to 26 figure, so rotation maths is exact.</div>
+<div>The two traffic marks that unlock Stage 1 and Stage 2, set by you and written down nowhere public.</div>
+<div>Ten host names and the blog page, built once the archetypes above are approved.</div>
+<div>Confirmation of which Chico records have clean edits, so daytime rotation is airtight.</div>
+</div>
+</div>
+</section>
+
+<footer>
+<div class="f">OGX3 TV · TEN HOSTS · ONE CATALOG · NO PUBLISHED NUMBERS</div>
+<div class="links"><a href="campaign.html">Campaign</a> · <a href="master.html">Operating board</a> · <a href="command.html">Command center</a> · <a href="enochtu.html">Enochtu</a></div>
+</footer>
+</body>
+</html>
